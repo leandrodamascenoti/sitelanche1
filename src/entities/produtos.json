@@ -1,0 +1,90 @@
+
+{
+  "name": "produtos",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["estabelecimentoId", "nome", "preco", "categoria", "disponivel", "criadoEm"],
+        "properties": {
+          "estabelecimentoId": {
+            "bsonType": "string",
+            "description": "ID do estabelecimento proprietário"
+          },
+          "nome": {
+            "bsonType": "string",
+            "description": "Nome do produto"
+          },
+          "descricao": {
+            "bsonType": "string",
+            "description": "Descrição do produto"
+          },
+          "preco": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Preço do produto"
+          },
+          "categoria": {
+            "bsonType": "string",
+            "enum": ["hamburgueres", "bebidas", "acompanhamentos", "sobremesas", "combos"],
+            "description": "Categoria do produto"
+          },
+          "imagem": {
+            "bsonType": "string",
+            "description": "URL da imagem do produto"
+          },
+          "disponivel": {
+            "bsonType": "bool",
+            "description": "Disponibilidade do produto"
+          },
+          "destaque": {
+            "bsonType": "bool",
+            "description": "Produto em destaque"
+          },
+          "ingredientes": {
+            "bsonType": "array",
+            "items": {"bsonType": "string"},
+            "description": "Lista de ingredientes"
+          },
+          "informacoesNutricionais": {
+            "bsonType": "object",
+            "properties": {
+              "calorias": {"bsonType": "int"},
+              "proteinas": {"bsonType": "number"},
+              "carboidratos": {"bsonType": "number"},
+              "gorduras": {"bsonType": "number"}
+            }
+          },
+          "opcoes": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "properties": {
+                "nome": {"bsonType": "string"},
+                "preco": {"bsonType": "number"},
+                "disponivel": {"bsonType": "bool"}
+              }
+            }
+          },
+          "criador": {
+            "bsonType": "string",
+            "description": "Usuário que criou o produto"
+          },
+          "criadoEm": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação"
+          },
+          "atualizadoEm": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

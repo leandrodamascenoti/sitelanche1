@@ -1,0 +1,169 @@
+
+{
+  "name": "estabelecimentos",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["codigo", "nome", "email", "telefone", "ativo", "configuracao", "criadoEm"],
+        "properties": {
+          "codigo": {
+            "bsonType": "string",
+            "description": "Código único do estabelecimento (usado como subdomain ou identificador)"
+          },
+          "nome": {
+            "bsonType": "string",
+            "description": "Nome do estabelecimento"
+          },
+          "email": {
+            "bsonType": "string",
+            "description": "Email principal do estabelecimento"
+          },
+          "telefone": {
+            "bsonType": "string",
+            "description": "Telefone de contato"
+          },
+          "endereco": {
+            "bsonType": "object",
+            "properties": {
+              "rua": {"bsonType": "string"},
+              "numero": {"bsonType": "string"},
+              "bairro": {"bsonType": "string"},
+              "cidade": {"bsonType": "string"},
+              "cep": {"bsonType": "string"},
+              "estado": {"bsonType": "string"}
+            }
+          },
+          "configuracao": {
+            "bsonType": "object",
+            "required": ["visual", "operacional"],
+            "properties": {
+              "visual": {
+                "bsonType": "object",
+                "properties": {
+                  "nomeExibicao": {"bsonType": "string", "description": "Nome para exibição ao cliente"},
+                  "logoUrl": {"bsonType": "string", "description": "URL do logo do estabelecimento"},
+                  "corPrimaria": {"bsonType": "string", "description": "Cor primária da marca"},
+                  "corSecundaria": {"bsonType": "string", "description": "Cor secundária da marca"},
+                  "favicon": {"bsonType": "string", "description": "URL do favicon"},
+                  "bannerUrl": {"bsonType": "string", "description": "URL do banner principal"},
+                  "tema": {"bsonType": "string", "enum": ["claro", "escuro", "personalizado"]}
+                }
+              },
+              "operacional": {
+                "bsonType": "object",
+                "properties": {
+                  "horarioFuncionamento": {
+                    "bsonType": "object",
+                    "properties": {
+                      "segunda": {"bsonType": "string"},
+                      "terca": {"bsonType": "string"},
+                      "quarta": {"bsonType": "string"},
+                      "quinta": {"bsonType": "string"},
+                      "sexta": {"bsonType": "string"},
+                      "sabado": {"bsonType": "string"},
+                      "domingo": {"bsonType": "string"}
+                    }
+                  },
+                  "taxaEntrega": {"bsonType": "number", "minimum": 0},
+                  "tempoEntregaMinimo": {"bsonType": "int", "minimum": 10},
+                  "tempoEntregaMaximo": {"bsonType": "int", "minimum": 15},
+                  "valorMinimoEntrega": {"bsonType": "number", "minimum": 0},
+                  "formasPagamento": {
+                    "bsonType": "array",
+                    "items": {
+                      "bsonType": "string",
+                      "enum": ["dinheiro", "pix", "cartao_debito", "cartao_credito", "whatsapp"]
+                    }
+                  },
+                  "notificacoes": {
+                    "bsonType": "object",
+                    "properties": {
+                      "emailAdmin": {"bsonType": "string"},
+                      "whatsappAdmin": {"bsonType": "string"},
+                      "notificarNovoPedido": {"bsonType": "bool"},
+                      "notificarStatusPedido": {"bsonType": "bool"}
+                    }
+                  }
+                }
+              },
+              "whatsapp": {
+                "bsonType": "object",
+                "properties": {
+                  "numero": {"bsonType": "string", "description": "Número do WhatsApp para pedidos (formato: 5511999999999)"},
+                  "ativo": {"bsonType": "bool", "description": "Se o pagamento via WhatsApp está ativo"},
+                  "mensagemPadrao": {"bsonType": "string", "description": "Mensagem padrão para envio de pedidos"},
+                  "horarioAtendimento": {
+                    "bsonType": "object",
+                    "properties": {
+                      "inicio": {"bsonType": "string"},
+                      "fim": {"bsonType": "string"}
+                    }
+                  },
+                  "respostaAutomatica": {"bsonType": "string", "description": "Mensagem automática de resposta"}
+                }
+              },
+              "divulgacao": {
+                "bsonType": "object",
+                "properties": {
+                  "linkPersonalizado": {"bsonType": "string", "description": "Link personalizado para divulgação"},
+                  "qrCodeUrl": {"bsonType": "string", "description": "URL do QR Code gerado"},
+                  "linkWhatsApp": {"bsonType": "string", "description": "Link direto para WhatsApp com mensagem"},
+                  "textoCompartilhamento": {"bsonType": "string", "description": "Texto padrão para compartilhamento"},
+                  "estatisticas": {
+                    "bsonType": "object",
+                    "properties": {
+                      "acessos": {"bsonType": "int", "minimum": 0},
+                      "pedidosOriginados": {"bsonType": "int", "minimum": 0},
+                      "ultimoAcesso": {"bsonType": "string", "title": "datetime"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "plano": {
+            "bsonType": "string",
+            "enum": ["basico", "premium", "enterprise"],
+            "description": "Plano de assinatura"
+          },
+          "ativo": {
+            "bsonType": "bool",
+            "description": "Status do estabelecimento"
+          },
+          "dataVencimento": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de vencimento da assinatura"
+          },
+          "proprietario": {
+            "bsonType": "object",
+            "properties": {
+              "nome": {"bsonType": "string"},
+              "email": {"bsonType": "string"},
+              "telefone": {"bsonType": "string"},
+              "documento": {"bsonType": "string"}
+            }
+          },
+          "criador": {
+            "bsonType": "string",
+            "description": "Usuário que criou o estabelecimento"
+          },
+          "criadoEm": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação"
+          },
+          "atualizadoEm": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

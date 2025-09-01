@@ -1,0 +1,122 @@
+
+{
+  "name": "pedidos",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["estabelecimentoId", "numeroPedido", "cliente", "itens", "total", "status", "tipoEntrega", "criadoEm"],
+        "properties": {
+          "estabelecimentoId": {
+            "bsonType": "string",
+            "description": "ID do estabelecimento"
+          },
+          "numeroPedido": {
+            "bsonType": "string",
+            "description": "Número único do pedido"
+          },
+          "cliente": {
+            "bsonType": "object",
+            "required": ["nome", "telefone"],
+            "properties": {
+              "nome": {"bsonType": "string"},
+              "telefone": {"bsonType": "string"},
+              "email": {"bsonType": "string"},
+              "endereco": {
+                "bsonType": "object",
+                "properties": {
+                  "rua": {"bsonType": "string"},
+                  "numero": {"bsonType": "string"},
+                  "bairro": {"bsonType": "string"},
+                  "cidade": {"bsonType": "string"},
+                  "cep": {"bsonType": "string"},
+                  "complemento": {"bsonType": "string"}
+                }
+              }
+            }
+          },
+          "itens": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "required": ["produtoId", "nome", "preco", "quantidade"],
+              "properties": {
+                "produtoId": {"bsonType": "string"},
+                "nome": {"bsonType": "string"},
+                "preco": {"bsonType": "number"},
+                "quantidade": {"bsonType": "int", "minimum": 1},
+                "observacoes": {"bsonType": "string"},
+                "opcoesSelecionadas": {
+                  "bsonType": "array",
+                  "items": {"bsonType": "string"}
+                }
+              }
+            }
+          },
+          "total": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Valor total do pedido"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["recebido", "confirmado", "preparando", "pronto", "saiu_entrega", "entregue", "cancelado"],
+            "description": "Status atual do pedido"
+          },
+          "tipoEntrega": {
+            "bsonType": "string",
+            "enum": ["retirada", "entrega"],
+            "description": "Tipo de entrega"
+          },
+          "formaPagamento": {
+            "bsonType": "string",
+            "enum": ["dinheiro", "pix", "cartao_debito", "cartao_credito"],
+            "description": "Forma de pagamento"
+          },
+          "observacoes": {
+            "bsonType": "string",
+            "description": "Observações do pedido"
+          },
+          "tempoEstimado": {
+            "bsonType": "int",
+            "description": "Tempo estimado em minutos"
+          },
+          "taxaEntrega": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Taxa de entrega aplicada"
+          },
+          "desconto": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Valor do desconto"
+          },
+          "historicoStatus": {
+            "bsonType": "array",
+            "items": {
+              "bsonType": "object",
+              "properties": {
+                "status": {"bsonType": "string"},
+                "dataHora": {"bsonType": "string", "title": "datetime"},
+                "observacao": {"bsonType": "string"}
+              }
+            }
+          },
+          "criadoEm": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de criação do pedido"
+          },
+          "atualizadoEm": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Data de atualização do pedido"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
